@@ -115,3 +115,36 @@ ggplot() +
   theme_void()
 
 ggsave("outputs/figures/idem_africa_collabs.png")
+
+
+library(malariaAtlas)
+library(idpalette)
+
+pf <- getRaster("Malaria__202508_Global_Pf_Incidence_Rate")
+pf <- pf[[1]]
+ur <- getRaster("Interventions__202508_Africa_Insecticide_Treated_Net_Use_Rate")
+
+am <- ur
+
+am[!is.na(am)] <- 1
+
+pfa <- crop(pf, am) |>
+  mask(am)
+
+ggplot() +
+  geom_spatraster(
+    data = am#,
+    #fill = "grey90"
+  ) +
+  geom_spatraster(
+    data = pfa,
+    #aes(fill = names(pfa)),
+    aes(na.value = "transparent")
+  ) +
+  scale_id_continuous(
+    cols = c("transparent", "cadetblue"),
+    aesthetics = "fill",
+    na.value = "transparent"
+  ) +
+  theme_void()
+
