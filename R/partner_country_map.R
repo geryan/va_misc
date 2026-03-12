@@ -32,10 +32,10 @@ modd_countries <- c(
 )
 
 phd_focal_countries <- c(
+  "AGO",
   "COD",
-  "UGA",
-  "AGO"#,
-  #"NAM"
+  "MOZ",
+  "UGA"
 )
 
 
